@@ -6,9 +6,6 @@ jobs:
   offline:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    defaults:
-      run:
-        working-directory: hw6-cloudberry
     steps:
       - uses: actions/checkout@v4
       - run: bash -n scripts/run.sh
