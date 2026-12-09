@@ -1,0 +1,16 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: hw6-cloudberry
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n scripts/run.sh
+      - run: python3 -m compileall -q scripts tests
+      - run: python3 -m unittest discover -s tests -v
