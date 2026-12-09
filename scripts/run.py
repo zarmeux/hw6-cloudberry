@@ -131,7 +131,7 @@ def render_sql(team, suffix, fields, core, zone, uri, count, has_header, replace
         "TAXI_FIELDS": internal,
         "SELECT_FIELDS": ",\n    ".join(select),
         "REPLACE": (f"DROP TABLE IF EXISTS {names['daily']};\nDROP TABLE IF EXISTS {names['taxi']};"
-                    if replace else "-- Existing internal tables are kept unless --replace was requested."),
+                    if replace else ""),
     }
     return re.sub(r"@([A-Z_]+)@", lambda m: mapping[m.group(1)], SQL.read_text(encoding="utf-8"))
 
@@ -252,7 +252,6 @@ def write_report(run_dir, results, source, checksum, count, names):
 """
     (run_dir / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (run_dir / "RESULTS.md").write_text(report, encoding="utf-8")
-    # Replace the submission report only after the run and cleanup are complete.
     target = ROOT / "evidence" / "RESULTS.md"
     temporary = run_dir / ".report.tmp"
     temporary.write_text(report, encoding="utf-8")

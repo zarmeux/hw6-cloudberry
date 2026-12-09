@@ -1,4 +1,3 @@
--- Template rendered by scripts/run.py. Run with psql ON_ERROR_STOP=1.
 BEGIN;
 SET LOCAL search_path = pg_catalog;
 SET LOCAL DateStyle TO 'ISO, YMD';
@@ -65,7 +64,6 @@ FROM by_segment AS s \gset
     SELECT 1 / 0;
 \endif
 
--- Reject ambiguous keys before joining, to avoid artificially inflating counts.
 SELECT NOT EXISTS (
     SELECT 1 FROM public.taxi_zones
     WHERE @ZONE_ID@ IS NOT NULL
@@ -91,7 +89,6 @@ SELECT row_to_json(coverage)::text AS join_json, matched > 0 AS ok FROM coverage
     SELECT 1 / 0;
 \endif
 
--- Analytics 1: the daily demand profile, pooled across days.
 WITH hours AS (
     SELECT extract(hour FROM pickup_at)::integer AS pickup_hour,
            count(*) AS trips, sum(total_amount) AS revenue_usd,
@@ -101,7 +98,6 @@ WITH hours AS (
 )
 SELECT 'HW6_HOURS ' || json_agg(h ORDER BY pickup_hour)::text FROM hours AS h;
 
--- Analytics 2: busiest named pickup zones; unmatched rides are counted above.
 WITH top_zones AS (
     SELECT z.@ZONE_BOROUGH@::text AS borough, z.@ZONE_NAME@::text AS zone,
            count(*) AS trips, sum(t.total_amount) AS revenue_usd

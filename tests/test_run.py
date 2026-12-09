@@ -72,7 +72,6 @@ class RunTests(unittest.TestCase):
         return stack
 
     def test_successful_run_removes_only_its_csv_and_updates_report(self):
-        # Synthetic evidence, not a Cloudberry execution.
         sibling = self.team / "keep.csv"
         sibling.touch()
         with self.csv.open("a", encoding="utf-8") as file:
